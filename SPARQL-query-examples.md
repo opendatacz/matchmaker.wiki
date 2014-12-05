@@ -76,14 +76,14 @@ WHERE {
                 SELECT ?cpv (1 AS ?inScoreModifier)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-       6004243703001> pc:mainObject ?cpv .
+                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-6004243703001> pc:mainObject ?cpv .
                   }
                 }
               } UNION {
                 SELECT ?cpv (1 * ?idf AS ?inScoreModifier)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-       6004243703001> pc:additionalObject ?cpv .
+                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-6004243703001> pc:additionalObject ?cpv .
                   }
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/explicit-cpv-idfs> {
                     ?cpv ex:idf ?idf .
@@ -110,7 +110,6 @@ WHERE {
             }
           }
           GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-
             VALUES (?objectProperty     ?outScoreModifier) {
                    (pc:mainObject       1)
                    (pc:additionalObject 1)
@@ -120,7 +119,7 @@ WHERE {
               ] ;
               ?objectProperty ?cpv .
           }
-}
+        }
         GROUP BY ?match ?inScoreModifier ?outScoreModifier
       }
     }
