@@ -1,4 +1,8 @@
+This pages contains illustrative examples of the SPARQL queries used in matchmaking.
+
 ### Exact CPV
+
+The following query employs exact matching over CPV concepts using 0.1 as a weight (inhibition) for `pc:additionalObject`.
 
 ```
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
@@ -8,35 +12,33 @@ PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
   {
-    SELECT ?match (SUM(?inScoreModifier * ?outScoreModifier * ?contractCount) AS ?score) 
+    SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score) 
     WHERE {
       {
-        SELECT ?match ?inScoreModifier ?outScoreModifier (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
         WHERE {
           {
-            SELECT ?cpvObject ?inScoreModifier 
+            SELECT ?cpv ?qWeight 
             WHERE {
               GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-                VALUES (?objectProperty     ?inScoreModifier) {
+                VALUES (?objectProperty     ?qWeight) {
                        (pc:mainObject       1)
                        (pc:additionalObject 0.1)    
                 }
-                <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/479352-7403012079352> ?objectProperty ?cpvObject .
+                <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/479352-7403012079352> ?objectProperty ?cpv .
               }
             }
           }
           GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-            VALUES (?objectProperty     ?outScoreModifier) {
+            VALUES (?objectProperty     ?mWeight) {
                    (pc:mainObject       1)
                    (pc:additionalObject 0.1) 
             }
-            ?contract pc:awardedTender [
-                pc:supplier ?match
-              ] ;
-              ?objectProperty ?cpvObject .
+            ?contract pc:awardedTender/pc:bidder ?match ;
+              ?objectProperty ?cpv .
           }
         }
-        GROUP BY ?match ?inScoreModifier ?outScoreModifier
+        GROUP BY ?match ?qWeight ?mWeight
       }
     }
     GROUP BY ?match
@@ -55,6 +57,8 @@ GROUP BY ?match ?score
 
 ### 2-hop expansion to broader CPV concepts
 
+This query uses 2-hop expansion to broader CPV concepts. The concepts inferred in this way are weighted by concept specificity.
+
 ```
 PREFIX ex:      <http://example.com/>
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
@@ -64,33 +68,33 @@ PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
   {
-    SELECT ?match (SUM(?inScoreModifier * ?outScoreModifier * ?contractCount) AS ?score)
+    SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score)
     WHERE {
       {
-        SELECT ?match ?inScoreModifier ?outScoreModifier (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
         WHERE {
           {
-            SELECT ?cpv ?inScoreModifier
+            SELECT ?cpv ?qWeight
             WHERE {
               {
-                SELECT ?cpv (1 AS ?inScoreModifier)
+                SELECT ?cpv (1 AS ?qWeight)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
                     <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/50017676-5001767603001> pc:mainObject ?cpv .
                   }
                 }
               } UNION {
-                SELECT ?cpv (0.1 * ?idf AS ?inScoreModifier)
+                SELECT ?cpv (0.1 * ?cs AS ?qWeight)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
                     <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/50017676-5001767603001> pc:additionalObject ?cpv .
                   }
-                  GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/explicit-cpv-idfs> {
-                    ?cpv ex:idf ?idf .
+                  GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/explicit-cpv-specificities> {
+                    ?cpv ex:conceptSpecificity ?cs .
                   }
                 }
               } UNION {
-                SELECT ?cpv (1 * ?idf AS ?inScoreModifier)
+                SELECT ?cpv (1 * ?cs AS ?qWeight)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
                     <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/50017676-5001767603001> pc:mainObject ?_cpv .
@@ -98,25 +102,23 @@ WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/cpv-2008> {
                     ?_cpv skos:broaderTransitive{1,2} ?cpv .
                   }
-                  GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/inferred-cpv-idfs> {
-                    ?cpv ex:idf ?idf .
+                  GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/inferred-cpv-specificities> {
+                    ?cpv ex:conceptSpecificity ?cs .
                   }
                 }
               }
             }
           }
           GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-            VALUES (?objectProperty     ?outScoreModifier) {
+            VALUES (?objectProperty     ?mWeight) {
                    (pc:mainObject       1)
                    (pc:additionalObject 0.1)
             }
-            ?contract pc:awardedTender [
-                pc:bidder ?match
-              ] ;
+            ?contract pc:awardedTender/pc:bidder ?match ;
               ?objectProperty ?cpv .
           }
         }
-        GROUP BY ?match ?inScoreModifier ?outScoreModifier
+        GROUP BY ?match ?qWeight ?mWeight
       }
     }
     GROUP BY ?match
