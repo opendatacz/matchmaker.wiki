@@ -53,7 +53,7 @@ WHERE {
 GROUP BY ?match ?score
 ```
 
-### Bidirectional CPV expansion with 2 hops
+### 2-hop expansion to broader CPV concepts
 
 ```
 PREFIX ex:      <http://example.com/>
@@ -76,14 +76,14 @@ WHERE {
                 SELECT ?cpv (1 AS ?inScoreModifier)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-6004243703001> pc:mainObject ?cpv .
+                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/50017676-5001767603001> pc:mainObject ?cpv .
                   }
                 }
               } UNION {
-                SELECT ?cpv (1 * ?idf AS ?inScoreModifier)
+                SELECT ?cpv (0.1 * ?idf AS ?inScoreModifier)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-6004243703001> pc:additionalObject ?cpv .
+                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/50017676-5001767603001> pc:additionalObject ?cpv .
                   }
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/explicit-cpv-idfs> {
                     ?cpv ex:idf ?idf .
@@ -93,14 +93,10 @@ WHERE {
                 SELECT ?cpv (1 * ?idf AS ?inScoreModifier)
                 WHERE {
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/60042437-6004243703001> pc:mainObject ?_cpv .
+                    <http://linked.opendata.cz/resource/vestnikverejnychzakazek.cz/public-contract/50017676-5001767603001> pc:mainObject ?_cpv .
                   }
                   GRAPH <http://linked.opendata.cz/resource/dataset/cpv-2008> {
-                    {
-                      ?_cpv skos:narrowerTransitive{1,2} ?cpv .
-                    } UNION {
-                      ?_cpv skos:broaderTransitive{1,2} ?cpv .
-                    }
+                    ?_cpv skos:broaderTransitive{1,2} ?cpv .
                   }
                   GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25/inferred-cpv-idfs> {
                     ?cpv ex:idf ?idf .
@@ -112,7 +108,7 @@ WHERE {
           GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
             VALUES (?objectProperty     ?outScoreModifier) {
                    (pc:mainObject       1)
-                   (pc:additionalObject 1)
+                   (pc:additionalObject 0.1)
             }
             ?contract pc:awardedTender [
                 pc:bidder ?match
