@@ -2,6 +2,8 @@ Here we show example SPARQL queries for computing CPV concept specificity.
 
 ## Sum of weighted frequencies of all CPV concepts
 
+The sum of weighted frequencies of all CPV concepts is used for normalization of concept specificities.
+
 ```
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 
@@ -28,6 +30,8 @@ WHERE {
 ```
 
 ## Concept specificity for asserted CPV concepts
+
+An example SPARQL query for computing concept specificity for asserted concepts.
 
 ```
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
@@ -56,6 +60,8 @@ GROUP BY ?cpv
 ```
 
 ## Concept specificity for inferred CPV concepts
+
+An example SPARQL query for computing concept specificity for inferred concepts.
 
 ```
 PREFIX pc:   <http://purl.org/procurement/public-contracts#>
