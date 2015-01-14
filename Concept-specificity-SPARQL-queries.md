@@ -7,18 +7,18 @@ The sum of weighted frequencies of all CPV concepts is used for normalization of
 ```
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 
-SELECT (SUM(?contractWeight) AS ?count)
+SELECT (SUM(?contractWeight * ?propertyWeight) AS ?count)
 WHERE {
   {
-    SELECT DISTINCT ?contract ?contractWeight
+    SELECT DISTINCT ?contract ?cpv ?contractWeight ?propertyWeight
     WHERE {
       GRAPH <http://linked.opendata.cz/resource/dataset/vestnikverejnychzakazek.cz/2014-08-25> {
-        VALUES ?objectProperty {
-          pc:mainObject
-          pc:additionalObject
+        VALUES (?objectProperty     ?propertyWeight) {
+               (pc:mainObject       1)
+               (pc:additionalObject 0.5)
         }
         ?contract a pc:Contract ;
-          ?objectProperty [] .
+          ?objectProperty ?cpv .
         OPTIONAL {
           ?parentContract pc:lot ?contract .
         }
