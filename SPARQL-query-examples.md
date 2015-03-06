@@ -15,7 +15,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score) 
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight 
@@ -70,7 +70,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score) 
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight 
@@ -187,7 +187,7 @@ WHERE {
                ?qWeight
                ?mWeight
                (SAMPLE(?__zIndex) AS ?zIndex)
-               (COUNT(DISTINCT ?contract) AS ?contractCount)
+               (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight 
@@ -254,7 +254,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score) 
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight 
@@ -310,7 +310,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score) 
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight 
@@ -367,7 +367,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score)
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight
@@ -449,7 +449,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score)
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight
@@ -530,7 +530,7 @@ WHERE {
     SELECT ?match (SUM(?qWeight * ?mWeight * ?contractCount) AS ?score)
     WHERE {
       {
-        SELECT ?match ?qWeight ?mWeight (COUNT(DISTINCT ?contract) AS ?contractCount)
+        SELECT ?match ?qWeight ?mWeight (COUNT(?contract) AS ?contractCount)
         WHERE {
           {
             SELECT ?cpv ?qWeight
