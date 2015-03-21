@@ -7,7 +7,6 @@ The following query demonstrates the matchmaker that employs exact matching over
 ```
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
 PREFIX pc:      <http://purl.org/procurement/public-contracts#>
-PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
@@ -62,7 +61,6 @@ The following is an example query for the matchmaker that employs exact matching
 ```
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
 PREFIX pc:      <http://purl.org/procurement/public-contracts#>
-PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
@@ -117,7 +115,6 @@ The following query demonstrates the matchmaker that employs exact matching over
 ```
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
 PREFIX pc:      <http://purl.org/procurement/public-contracts#>
-PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
@@ -246,7 +243,6 @@ The only difference from the first query is that we use a better deduplicated da
 ```
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
 PREFIX pc:      <http://purl.org/procurement/public-contracts#>
-PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
@@ -302,7 +298,6 @@ The query is executed on a better deduplicated dataset.
 ```
 PREFIX gr:      <http://purl.org/goodrelations/v1#>
 PREFIX pc:      <http://purl.org/procurement/public-contracts#>
-PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?match (SAMPLE(?_label) AS ?label) ?score
 WHERE {
